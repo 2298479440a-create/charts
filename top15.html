@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.1.0"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-84e58be8a623033c98311d2f44eadfc2"}, "mark": {"type": "bar"}, "encoding": {"color": {"condition": {"test": "(datum.play_source === '\u5176\u4ed6\uff08\u957f\u5c3e\uff0c48\u4e2a\u6765\u6e90\uff09')", "value": "#FF3B7F"}, "value": "#8FA3BF"}, "opacity": {"condition": {"param": "param_802200d02c2c45c6", "value": 1.0, "empty": false}, "value": 0.7}, "tooltip": [{"field": "play_source", "title": "\u64ad\u653e\u6765\u6e90", "type": "nominal"}, {"field": "play_time_30d", "format": ",.2f", "title": "30\u5929\u64ad\u653e\u65f6\u957f(\u5c0f\u65f6)", "type": "quantitative"}], "x": {"field": "play_time_30d", "title": "30\u5929\u64ad\u653e\u65f6\u957f(\u5c0f\u65f6)", "type": "quantitative"}, "y": {"field": "play_source", "sort": {"field": "order", "order": "descending"}, "title": "\u64ad\u653e\u6765\u6e90", "type": "nominal"}}, "height": 520, "params": [{"name": "param_802200d02c2c45c6", "select": {"type": "point", "fields": ["play_source"], "on": "mouseover"}}], "title": "Top15 \u64ad\u653e\u6765\u6e90 + \u957f\u5c3e\u5408\u5e76\uff08\u957f\u5c3e\u56fa\u5b9a\u7f6e\u5e95\uff09", "width": 900, "$schema": "https://vega.github.io/schema/vega-lite/v6.1.0.json", "datasets": {"data-84e58be8a623033c98311d2f44eadfc2": [{"play_source": "\u672c\u5730\u6b4c\u66f2", "play_time_30d": 12193597.12, "order": 12193597.12}, {"play_source": "\u9996\u9875-\u6b4c\u5355\u63a8\u8350", "play_time_30d": 7599086.27, "order": 7599086.27}, {"play_source": "\u6211\u7684-\u6211\u559c\u6b22\u7684\u6b4c\u66f2", "play_time_30d": 6697462.12, "order": 6697462.12}, {"play_source": "\u641c\u7d22\u7ed3\u679c\u9875", "play_time_30d": 6347388.44, "order": 6347388.44}, {"play_source": "\u6211\u7684-\u6700\u8fd1\u64ad\u653e", "play_time_30d": 6319056.91, "order": 6319056.91}, {"play_source": "\u9996\u9875-icon", "play_time_30d": 5666730.38, "order": 5666730.38}, {"play_source": "\u5916\u90e8\u672c\u5730\u6587\u4ef6\uff08\u5982\u6587\u4ef6\u7ba1\u7406\u5668\u70b9\u51fb\u6b4c\u66f2\uff09", "play_time_30d": 4547034.32, "order": 4547034.32}, {"play_source": "\u6211\u7684-\u81ea\u5efa\u6b4c\u5355", "play_time_30d": 3496938.99, "order": 3496938.99}, {"play_source": "\u9996\u9875-\u6b4c\u66f2\u63a8\u8350", "play_time_30d": 3496238.62, "order": 3496238.62}, {"play_source": "\u64ad\u653e\u5668\u8be6\u60c5\u9875", "play_time_30d": 2168167.41, "order": 2168167.41}, {"play_source": "JOVI\u8bed\u97f3", "play_time_30d": 2009398.59, "order": 2009398.59}, {"play_source": "\u6302\u4ef6\u3001\u539f\u5b50\u968f\u8eab\u542c\u76f4\u63a5\u64ad\u653e\u672c\u5730", "play_time_30d": 1474127.93, "order": 1474127.93}, {"play_source": "\u51b7\u542f\u52a8\u5f15\u5bfc\u81ea\u52a8\u52a0\u8f7d\u7684\u6bcf\u65e5\u63a8\u8350", "play_time_30d": 860090.85, "order": 860090.85}, {"play_source": "\u97f3\u4e50\u9996\u9875", "play_time_30d": 816241.64, "order": 816241.64}, {"play_source": "\u9996\u9875-\u65b0\u4eba\u63a8\u8350\u5361\u7247", "play_time_30d": 787676.12, "order": 787676.12}, {"play_source": "\u5176\u4ed6\uff08\u957f\u5c3e\uff0c48\u4e2a\u6765\u6e90\uff09", "play_time_30d": 6140944.1899999995, "order": -1.0}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
